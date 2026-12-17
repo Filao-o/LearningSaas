@@ -162,7 +162,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 		void window.lh?.getZoom?.().then(setZoomVar);
 
 		const stored = localStorage.getItem(STORAGE_KEY);
-		const isMobile = !IS_ELECTRON && window.matchMedia(MOBILE_QUERY).matches;
+		const isMobile = !IS_ELECTRON && typeof window.matchMedia === "function" && window.matchMedia(MOBILE_QUERY).matches;
 		setMobile(isMobile);
 		// Default: open (first run introduces the sidebar). On a phone it starts closed.
 		setOpen(isMobile ? false : stored === null ? true : stored === "1");
@@ -172,7 +172,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 
 	// Phone-sized browser viewport: track the breakpoint; entering it closes the drawer.
 	useEffect(() => {
-		if (IS_ELECTRON) return;
+		if (IS_ELECTRON || typeof window.matchMedia !== "function") return;
 		const mq = window.matchMedia(MOBILE_QUERY);
 		const onChange = () => { setMobile(mq.matches); if (mq.matches) setOpen(false); };
 		mq.addEventListener("change", onChange);

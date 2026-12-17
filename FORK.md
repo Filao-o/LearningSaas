@@ -21,6 +21,11 @@ Based on upstream commit `61b221dd` (2026-12-16).
 - 2026-12-17: `scripts/seed-settings.mjs` — first-run defaults written by the installers
   (Claude Code enabled with `sonnet`; learner-file access closed until a folder is allowed in
   Settings > Agent > Tools). Never overwrites an existing choice.
+- 2026-12-17: removed the Electron desktop shell and its packaging (`electron/` main process, preload and
+  window helpers, `electron-builder.yml`, `build/`, release/CI packaging jobs and scripts, the
+  `electron`, `electron-builder`, `electron-updater` and `concurrently` dependencies). The ChatGPT/Copilot/Grok
+  subscription modules in `electron/` are kept because the web server imports them. Interactive demos now rely on a
+  system Chrome (the app's own Electron helper no longer exists).
 
 Work in progress: turning the local app into a hosted service (accounts, per-user
 isolation, environment-based configuration). Network users of a hosted deployment

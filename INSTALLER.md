@@ -96,6 +96,8 @@ N'utilise jamais `tailscale funnel`, qui la rendrait publique. L'ordinateur doit
 - **Confidentialité** : ce que tu écris et les fichiers que le tuteur lit sont envoyés au
   modèle par ton Claude Code. L'agent peut lire largement les fichiers de ton compte
   (Windows ou Mac) : ne lui demande pas de travailler sur des dossiers sensibles.
+- **Démos interactives** : elles ont besoin de Google Chrome installé sur l'ordinateur. Sans lui, le
+  tuteur ne peut pas les vérifier et n'en propose pas.
 - **Test** : c'est une version d'essai, des écrans peuvent mal s'afficher sur téléphone.
   Dis-nous lesquels.
 - **Licence** : AGPL-3.0, voir `LICENSE` et `FORK.md`. Fork de LearnHarness
