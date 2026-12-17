@@ -1,0 +1,19 @@
+# About this fork
+
+This repository is a modified version ("fork") of **LearnHarness** by Amos Blomqvist,
+<https://github.com/amosblomqvist/learnharness>, licensed under the
+**GNU Affero General Public License v3.0** (see [LICENSE](LICENSE)). The original
+copyright notices are kept. This fork is distributed under the same license.
+
+## Changes from upstream (AGPL-3.0 section 5a notice)
+
+Based on upstream commit `61b221dd` (2026-12-16).
+
+- 2026-12-17: phone-sized browsers. The sidebar becomes an overlay drawer below
+  768 px (`components/sidebar.tsx`), an explicit viewport is declared
+  (`app/layout.tsx`), and form fields use 16 px on small screens so iOS Safari
+  does not zoom (`app/globals.css`).
+
+Work in progress: turning the local app into a hosted service (accounts, per-user
+isolation, environment-based configuration). Network users of a hosted deployment
+are entitled to this source code under AGPL-3.0 section 13.

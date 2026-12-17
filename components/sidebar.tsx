@@ -109,11 +109,15 @@ declare global {
 	}
 }
 
-const SidebarContext = createContext<{ open: boolean; requestedOpen: boolean; toggle: () => void }>({
+const SidebarContext = createContext<{ open: boolean; requestedOpen: boolean; toggle: () => void; mobile: boolean }>({
 	open: false,
 	requestedOpen: false,
 	toggle: () => {},
+	mobile: false,
 });
+
+/** Phone-sized browser viewport (local mod): the sidebar becomes an overlay drawer. */
+const MOBILE_QUERY = "(max-width: 767px)";
 
 export function useSidebar() {
 	return useContext(SidebarContext);
@@ -133,6 +137,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 	// mismatch); the stored value is applied after mount.
 	const [open, setOpen] = useState(false);
 	const [narrow, setNarrow] = useState(false);
+	const [mobile, setMobile] = useState(false);
 	const [mounted, setMounted] = useState(false);
 
 	useEffect(() => {
@@ -157,11 +162,26 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 		void window.lh?.getZoom?.().then(setZoomVar);
 
 		const stored = localStorage.getItem(STORAGE_KEY);
-		// Default: open (first run introduces the sidebar).
-		setOpen(stored === null ? true : stored === "1");
+		const isMobile = !IS_ELECTRON && window.matchMedia(MOBILE_QUERY).matches;
+		setMobile(isMobile);
+		// Default: open (first run introduces the sidebar). On a phone it starts closed.
+		setOpen(isMobile ? false : stored === null ? true : stored === "1");
 		setMounted(true);
 		return () => off?.();
 	}, []);
+
+	// Phone-sized browser viewport: track the breakpoint; entering it closes the drawer.
+	useEffect(() => {
+		if (IS_ELECTRON) return;
+		const mq = window.matchMedia(MOBILE_QUERY);
+		const onChange = () => { setMobile(mq.matches); if (mq.matches) setOpen(false); };
+		mq.addEventListener("change", onChange);
+		return () => mq.removeEventListener("change", onChange);
+	}, []);
+
+	// The drawer closes after navigating (picking a session).
+	const pathname = usePathname();
+	useEffect(() => { if (mobile) setOpen(false); }, [pathname, mobile]);
 
 	// Narrow-window auto-close/auto-restore (see SIDEBAR_AUTOCLOSE note):
 	// fires only on actual resizes — a boolean compare, no layout work.
@@ -188,10 +208,10 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 			return;
 		}
 		setOpen((v) => {
-			localStorage.setItem(STORAGE_KEY, v ? "0" : "1");
+			if (!mobile) localStorage.setItem(STORAGE_KEY, v ? "0" : "1"); // the phone drawer is never persisted
 			return !v;
 		});
-	}, [narrow, open]);
+	}, [narrow, open, mobile]);
 
 	// ⌘B: the global shortcut dispatches kbdEventForAction("toggle-sidebar")
 	// and the context answers on exactly that name — the shared spelling
@@ -207,7 +227,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 	}, [toggle]);
 
 	return (
-		<SidebarContext.Provider value={{ open: open && !narrow, requestedOpen: open, toggle }}>
+		<SidebarContext.Provider value={{ open: open && !narrow, requestedOpen: open, toggle, mobile }}>
 			{/* transitions gated on mount: no slide-in flash on page load */}
 			<div className={cn("flex h-dvh", mounted && "[&_.sidebar-motion]:transition-[width,margin,opacity]")}>{children}</div>
 		</SidebarContext.Provider>
@@ -432,7 +452,7 @@ const KIND_FILTER_KEY = "lh:session-kind-filter";
 function SessionsSidebar() {
 	const { appearance: { compactSessionList } } = useAppearance();
 	const interactions = useInteractionLayers();
-	const { open, toggle } = useSidebar();
+	const { open, toggle, mobile } = useSidebar();
 	const [chats, setChats] = useState<ChatListItem[] | null>(null);
 	const [query, setQuery] = useState("");
 	const [kindFilter, setKindFilter] = useState<SessionKindFilter>("all");
@@ -837,11 +857,14 @@ function SessionsSidebar() {
 	});
 
 	return (
+		<>
+		{mobile && open && <div className="fixed inset-0 z-40 bg-black/60" onClick={toggle} aria-hidden="true" />}
 		<aside
-			className={cn("sidebar-motion shrink-0 overflow-hidden duration-200", open ? "w-72" : "w-0")}
+			className={cn("sidebar-motion overflow-hidden duration-200",
+				mobile ? (open ? "fixed inset-y-0 left-0 z-50 w-[85vw] max-w-72 shadow-2xl" : "hidden") : cn("shrink-0", open ? "w-72" : "w-0"))}
 			aria-hidden={!open}
 		>
-			<div className="flex h-full w-72 flex-col border-r bg-background">
+			<div className={cn("flex h-full flex-col border-r bg-background", mobile ? "w-full" : "w-72")}>
 				{/* LH wordmark — the owner's header; close toggle sits at the edge.
 				    Merged chrome (2026-09-17): in Electron this band is the
 				    window's drag surface and starts after the traffic lights
@@ -1206,6 +1229,7 @@ function SessionsSidebar() {
 					onDeleted={onFolderDeleted}
 				/>
 			</aside>
+		</>
 	);
 }
 
