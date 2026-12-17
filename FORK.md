@@ -13,6 +13,8 @@ Based on upstream commit `61b221dd` (2026-12-16).
   768 px (`components/sidebar.tsx`), an explicit viewport is declared
   (`app/layout.tsx`), and form fields use 16 px on small screens so iOS Safari
   does not zoom (`app/globals.css`).
+- 2026-12-17: `gateway/` — account gateway (email + password, invitation-only
+  signup) placed in front of the app. See `gateway/README.md`.
 
 Work in progress: turning the local app into a hosted service (accounts, per-user
 isolation, environment-based configuration). Network users of a hosted deployment
