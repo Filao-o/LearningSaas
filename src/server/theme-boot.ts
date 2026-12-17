@@ -7,7 +7,7 @@
  * first, so this never bakes into a prerender).
  */
 
-import { effectiveColors, isBuiltinThemeId, resolveTheme, themeVars, type AppearanceSettings, type Theme } from "../core";
+import { effectiveColors, isBuiltinThemeId, resolveTheme, themeVars, type AppearanceSettings, type AppLanguageSetting, type Theme } from "../core";
 import { themeStore } from "../store/themes.ts";
 import { readSettings } from "../store/settings.ts";
 
@@ -17,6 +17,11 @@ export interface ThemeBoot {
 	theme: Theme;
 	/** The CSS variables for <html style>. */
 	vars: Record<string, string>;
+}
+
+/** Fork addition: the saved interface-language preference ("auto" until chosen). */
+export function readLanguageBoot(): AppLanguageSetting {
+	return readSettings()?.general?.language ?? "auto";
 }
 
 /** Read the record and selected custom file; resolve the active theme and its vars. */

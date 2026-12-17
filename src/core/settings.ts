@@ -349,7 +349,13 @@ export const ROLE_SLOT: Readonly<Record<ModelRole, ModelSlotName>> = {
 export interface GeneralSettings {
 	/** Automatic startup/24h update checks (default ON). Manual checks bypass this. */
 	autoUpdate?: boolean;
+	/** Interface language (fork): "auto" follows the browser; "fr" also asks the teacher to reply in French. */
+	language?: AppLanguageSetting;
 }
+
+/** Fork addition: supported interface languages. */
+export type AppLanguageSetting = "auto" | "en" | "fr";
+export const APP_LANGUAGE_SETTINGS: readonly AppLanguageSetting[] = ["auto", "en", "fr"];
 
 /** One app-wide dictation preference, shared by every composer. */
 export interface DictationSettings {
@@ -611,7 +617,7 @@ export interface FactorySettings {
 export const FACTORY_SETTINGS: FactorySettings = {
 	version: CURRENT_SETTINGS_VERSION,
 	agent: { workerRequestConcurrency: 8 },
-	general: { autoUpdate: true },
+	general: { autoUpdate: true, language: "auto" },
 	dictation: { engine: "deepgram", language: "en", customBaseUrl: "", customModel: "", groqModel: "whisper-large-v3-turbo" },
 	appearance: {
 		theme: "default",
@@ -665,6 +671,7 @@ function sanitizeGeneral(raw: Record<string, unknown>): GeneralSettings {
 	const out: GeneralSettings = {};
 	const autoUpdate = boolOrDrop(raw.autoUpdate);
 	if (autoUpdate !== undefined) out.autoUpdate = autoUpdate;
+	if (typeof raw.language === "string" && (APP_LANGUAGE_SETTINGS as readonly string[]).includes(raw.language)) out.language = raw.language as AppLanguageSetting;
 	return out;
 }
 

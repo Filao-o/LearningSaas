@@ -208,7 +208,7 @@ export type ReasoningContentProps = ComponentProps<
 function ReasoningMarkdown({ children }: { children: string }) {
   const { isStreaming } = useReasoning();
   return (
-    <Streamdown components={mdComponents} plugins={streamdownPlugins} rehypePlugins={streamdownRehypePlugins} remend={streamdownRemend} mode={isStreaming ? "streaming" : "static"} parseIncompleteMarkdown={isStreaming}>
+    <Streamdown className="lh-no-translate" components={mdComponents} plugins={streamdownPlugins} rehypePlugins={streamdownRehypePlugins} remend={streamdownRemend} mode={isStreaming ? "streaming" : "static"} parseIncompleteMarkdown={isStreaming}>
       {transformMathDelimiters(children)}
     </Streamdown>
   );

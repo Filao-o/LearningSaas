@@ -1,5 +1,6 @@
 "use client";
 
+import { autoFocusOnDesktopOnly } from "@/lib/autofocus";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { SurfaceRegion, usePageSurfaceBoundary, useSurfaceChromeStyle } from "./plugin-surfaces";
@@ -269,7 +270,7 @@ export function Home({
 							sendLabel="Start session"
 							onEscape={dictation.active ? dictation.cancel : undefined}
 							placeholder={mode === "practice" ? "What do you want to practice?" : "What do you want to learn?"}
-							autoFocus
+							autoFocus={autoFocusOnDesktopOnly()}
 						/>
 					</div>
 					{/* Same as the chat view's under-composer stats bar (owner) — no

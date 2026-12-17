@@ -177,7 +177,7 @@ function MeasuredQuestionPreview({ source }: { source: string }) {
 					components={previewComponents}
 					controls={false}
 					skipHtml
-					className="lh-prose w-max min-w-0 max-w-full shrink overflow-hidden whitespace-nowrap text-[length:inherit]! leading-[inherit]! [&_.katex]:inline-block [&_.katex]:max-w-full [&_.katex]:overflow-hidden [&_.katex]:align-middle [&_.katex]:leading-[0]!"
+					className="lh-no-translate lh-prose w-max min-w-0 max-w-full shrink overflow-hidden whitespace-nowrap text-[length:inherit]! leading-[inherit]! [&_.katex]:inline-block [&_.katex]:max-w-full [&_.katex]:overflow-hidden [&_.katex]:align-middle [&_.katex]:leading-[0]!"
 				>
 					{transformMathDelimiters(repairMathForDisplay(source))}
 				</Streamdown>

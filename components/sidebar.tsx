@@ -861,7 +861,7 @@ function SessionsSidebar() {
 		{mobile && open && <div className="fixed inset-0 z-40 bg-black/60" onClick={toggle} aria-hidden="true" />}
 		<aside
 			className={cn("sidebar-motion overflow-hidden duration-200",
-				mobile ? (open ? "fixed inset-y-0 left-0 z-50 w-[85vw] max-w-72 shadow-2xl" : "hidden") : cn("shrink-0", open ? "w-72" : "w-0"))}
+				mobile ? (open ? "fixed inset-y-0 left-0 z-50 w-[85vw] max-w-72 overscroll-contain shadow-2xl" : "hidden") : cn("shrink-0", open ? "w-72" : "w-0"))}
 			aria-hidden={!open}
 		>
 			<div className={cn("flex h-full flex-col border-r bg-background", mobile ? "w-full" : "w-72")}>

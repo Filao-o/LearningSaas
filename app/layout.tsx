@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Source_Sans_3 } from "next/font/google";
 import { connection } from "next/server";
+import { headers } from "next/headers";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { AppShell, SidebarProvider } from "@/components/sidebar";
@@ -9,14 +10,22 @@ import { ServerEventsProvider } from "@/components/server-events";
 import { AppearanceProvider } from "@/components/settings/appearance";
 import UpdateBanner from "@/components/update-banner";
 import { PluginsProvider } from "@/components/plugins";
-import { readThemeBoot } from "@/src/server";
+import { readLanguageBoot, readThemeBoot } from "@/src/server";
+import { LanguageProvider } from "@/components/i18n/language";
+import { languageFromAcceptLanguage } from "@/components/i18n/translate";
 
 // Chrome = JetBrains Mono, teaching prose = Source Sans 3, titles = CMU
 // Serif (the bundled lh-cmu @font-face in globals.css — no CDN).
 const ui = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 const prose = Source_Sans_3({ subsets: ["latin"], variable: "--font-sans3" });
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+// Fork addition: the browser bar follows the active theme background. No viewport-fit=cover:
+// the page stays inside the safe areas, so notches and home indicators never cover content.
+export async function generateViewport(): Promise<Viewport> {
+	await connection();
+	const { vars } = readThemeBoot();
+	return { width: "device-width", initialScale: 1, themeColor: vars["--background"] ?? "#141414" };
+}
 
 export const metadata: Metadata = {
 	title: "Learning Harness",
@@ -30,9 +39,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 	// prerendered route (settings) would bake the BUILD machine's record.
 	await connection();
 	const { appearance, theme, vars } = readThemeBoot();
+	// Fork addition: saved language choice; "auto" follows the browser's Accept-Language on first paint.
+	const languageSetting = readLanguageBoot();
+	const htmlLang = languageSetting === "auto" ? languageFromAcceptLanguage((await headers()).get("accept-language")) : languageSetting;
 	return (
 		<html
-			lang="en"
+			lang={htmlLang}
 			className={`${theme.mode} ${ui.variable} ${prose.variable}`}
 			style={vars as React.CSSProperties}
 			suppressHydrationWarning
@@ -40,6 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 			<body className="min-h-dvh antialiased">
 			{/* The notification channel rides OUTSIDE everything: sidebar, dock,
 				 and pages all subscribe as the polls retire (push S3, 2026-10-02). */}
+			<LanguageProvider initialSetting={languageSetting}>
 			<ServerEventsProvider>
 				<PluginsProvider>
 					<AppearanceProvider initialAppearance={appearance} initialTheme={theme}>
@@ -51,6 +64,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 					</AppearanceProvider>
 				</PluginsProvider>
 			</ServerEventsProvider>
+			</LanguageProvider>
 			{/* Auto-update banner (Wave C): fixed card, Electron-only pushes. */}
 			<UpdateBanner />
 		</body>

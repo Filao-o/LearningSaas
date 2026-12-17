@@ -106,8 +106,22 @@ const composedInstructions: Record<AgentKind, string> = {
 // (ChatStore.appendTurnUsage). The narrow param keeps the seam honest.
 export type StepUsageCollector = (usage: Usage) => void;
 
+/** Fork addition: system-prompt addendum for an explicitly chosen interface language. */
+export function responseLanguageInstruction(language: "fr"): string {
+	void language;
+	return [
+		"# Language",
+		"The learner chose French as their interface language. Write everything you say to the learner in French:",
+		"explanations, questions, answer options, hints, plan labels, feedback and summaries.",
+		"If the learner writes to you in another language, follow theirs for that reply.",
+		"Keep code, identifiers, formulas, tool names and tool arguments exactly as they are; they are not translated.",
+	].join("\n");
+}
+
 /** Per-request construction options (the handler wires all of these). */
 export interface AgentBuildOptions {
+	/** Fork addition: set only when the learner explicitly chose a reply language ("fr"). */
+	responseLanguage?: "fr";
 	/** Model + stream function — tests inject a scripted faux engine. */
 	engine?: PiEngine;
 	callPurpose?: { background: boolean };
@@ -337,7 +351,9 @@ function baseAgentOptions(kind: AgentKind, opts: AgentBuildOptions, tools: Agent
 	const composedPrompt = opts.promptSwitches || memory
 		? composeInstructions(kind, opts.promptSwitches, !!memory)
 		: composedInstructions[kind]!;
-	const builtinPrompt = narrationGuard ? `${composedPrompt}\n\n---\n\n${SEND_TO_USER_DELIVERY_RULE}` : composedPrompt;
+	const guardedPrompt = narrationGuard ? `${composedPrompt}\n\n---\n\n${SEND_TO_USER_DELIVERY_RULE}` : composedPrompt;
+	// Fork addition: explicit interface language chosen in Settings → General.
+	const builtinPrompt = opts.responseLanguage ? `${guardedPrompt}\n\n---\n\n${responseLanguageInstruction(opts.responseLanguage)}` : guardedPrompt;
 	const contributions = opts.tools === undefined && opts.chatId && opts.pluginContributions
 		? opts.pluginContributions({ chatId: opts.chatId, agent: kind }, [...CONVERSATION_TOOL_NAMES, ...builtinTools.map(tool => tool.name)])
 		: undefined;

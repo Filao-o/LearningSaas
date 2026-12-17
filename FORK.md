@@ -26,6 +26,15 @@ Based on upstream commit `61b221dd` (2026-12-16).
   `electron`, `electron-builder`, `electron-updater` and `concurrently` dependencies). The ChatGPT/Copilot/Grok
   subscription modules in `electron/` are kept because the web server imports them. Interactive demos now rely on a
   system Chrome (the app's own Electron helper no longer exists).
+- 2026-12-17: French interface and language setting. Settings → General → Language (Automatic / English /
+  Français) is saved as `general.language`. The app's texts stay in English in the source; a dictionary
+  (`components/i18n/fr.ts`, ~1,100 texts plus templates) is applied to what is on screen after hydration
+  (`components/i18n/dom-translator.ts`), skipping lesson text, user text, code and drawings. With Français
+  chosen, the teacher is also instructed to reply in French (`responseLanguage`). Missing texts can be listed
+  with `localStorage.setItem("lh:i18n-debug", "1")` then `__lhI18nMissing()`.
+- 2026-12-17: phone review against the web-design-guidelines checklist: full-screen Settings with a
+  scrolling section strip, finger-sized targets on touch screens, `touch-action: manipulation`, tap highlight,
+  overscroll containment, no auto-focus on touch devices, theme-color from the active theme, smaller titles.
 
 Work in progress: turning the local app into a hosted service (accounts, per-user
 isolation, environment-based configuration). Network users of a hosted deployment

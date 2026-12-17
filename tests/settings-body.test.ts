@@ -30,6 +30,15 @@ describe("parseGeneralSettingsBody", () => {
 		assert.deepEqual(on.settings, { autoUpdate: true });
 	});
 
+	it("accepts the interface language (fork) next to autoUpdate and rejects unknown values", () => {
+		for (const language of ["auto", "en", "fr"] as const) {
+			const r = parseGeneralSettingsBody({ autoUpdate: false, language });
+			assert.ok(r.ok);
+			assert.deepEqual(r.settings, { autoUpdate: false, language });
+		}
+		for (const bad of ["de", "", "FR", 1, null, true]) assert.equal(parseGeneralSettingsBody({ language: bad }).ok, false, String(bad));
+	});
+
 	it("rejects non-objects and non-boolean autoUpdate", () => {
 		assert.equal(parseGeneralSettingsBody("x").ok, false);
 		assert.equal(parseGeneralSettingsBody({ autoUpdate: "yes" }).ok, false);
