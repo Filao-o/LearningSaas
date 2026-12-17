@@ -69,6 +69,16 @@ if (-not (Have 'claude.exe')) {
 }
 if (-not (Have 'claude.exe')) { Stop-Install "claude.exe introuvable. Installe Claude Code puis relance le script." }
 Write-Host ("    Claude Code " + (& claude.exe --version))
+# LearnHarness refuse un Claude Code plus ancien que ce minimum (src/core/contracts/claude-code.ts).
+$minClaude = [version]'2.1.259'
+$claudeVersion = [regex]::Match([string](& claude.exe --version), '\d+\.\d+\.\d+').Value
+if (-not $claudeVersion -or ([version]$claudeVersion) -lt $minClaude) {
+	Warn "Claude Code $claudeVersion est trop ancien pour LearnHarness (minimum $minClaude)."
+	if (Ask "Le mettre a jour maintenant (claude update) ?") {
+		& claude.exe update
+		if ($LASTEXITCODE -ne 0) { Warn "La mise a jour a echoue : lance 'claude update' toi-meme, puis relance ce script." }
+	} else { Warn "Sans mise a jour, LearnHarness refusera d'utiliser Claude Code." }
+}
 
 $status = $null
 try { $status = (& claude.exe auth status) | ConvertFrom-Json } catch { }
