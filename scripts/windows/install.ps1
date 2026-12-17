@@ -113,6 +113,10 @@ try {
 	if ($LASTEXITCODE -ne 0) { Stop-Install "La compilation a echoue." }
 } finally { Pop-Location }
 
+# --- 4b. Reglages par defaut (n'ecrase jamais un choix existant) -------------------
+Say "Reglages par defaut : Claude Code active, lecture de fichiers fermee"
+& node (Join-Path $Dir 'scripts\seed-settings.mjs')
+
 # --- 5. Acces telephone (Tailscale), optionnel -----------------------------------
 $phoneUrl = $null
 if (-not $SkipPhone) {

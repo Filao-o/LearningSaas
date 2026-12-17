@@ -106,6 +106,10 @@ npm run plugins:setup || die "plugins:setup a échoué."
 say "Compilation (quelques minutes)"
 npm run build || die "La compilation a échoué."
 
+# --- 4b. Réglages par défaut (n'écrase jamais un choix existant) ----------------------
+say "Réglages par défaut : Claude Code activé, lecture de fichiers fermée"
+node "$DIR/scripts/seed-settings.mjs"
+
 # --- 5. Accès téléphone (Tailscale), optionnel --------------------------------------
 PHONE_URL=""
 if [ "$SKIP_PHONE" = 0 ]; then

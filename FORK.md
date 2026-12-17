@@ -18,6 +18,9 @@ Based on upstream commit `61b221dd` (2026-12-16).
 - 2026-12-17: `scripts/windows/`, `scripts/mac/` and `INSTALLER.md` — one-command install
   for Windows and macOS (checks Git/Node/Claude Code, clones, builds, optional Tailscale
   phone access).
+- 2026-12-17: `scripts/seed-settings.mjs` — first-run defaults written by the installers
+  (Claude Code enabled with `sonnet`; learner-file access closed until a folder is allowed in
+  Settings > Agent > Tools). Never overwrites an existing choice.
 
 Work in progress: turning the local app into a hosted service (accounts, per-user
 isolation, environment-based configuration). Network users of a hosted deployment
