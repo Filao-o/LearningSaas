@@ -3270,7 +3270,9 @@ export function DockOverlay({
 							expanded && flankW >= MARGIN_MIN_W
 								? "pointer-events-auto opacity-100 blur-0"
 								: "pointer-events-none opacity-0 blur-md"
-						}`}
+						// Too narrow to show it (phones): left in the layout it sits past
+						// the right edge and lets the whole chat scroll sideways.
+						}${flankW < MARGIN_MIN_W ? " hidden" : ""}`}
 					>
 						{plan}
 					</button>
