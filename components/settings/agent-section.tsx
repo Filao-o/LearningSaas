@@ -880,17 +880,18 @@ export function AgentSection({
 					const engine = agent?.search?.engine ?? null;
 					const anyKey = SEARCH_ENGINES.some(({ id }) => engineKeys[id] === true);
 					const open = openMenu?.target === "search";
+					const claudeSearch = engine === null && search?.engine === "claude-code";
 					return (
 						<SettingsRow
 							label="Search engine"
 							hint={search?.reason ?? undefined}
 							testid="search-engine-row"
-							dimmed={!anyKey}
+							dimmed={!anyKey && !claudeSearch}
 						>
 							<span ref={open ? menuAnchorRef : undefined} className="relative flex items-center gap-2">
 								<MenuTrigger
 									value={SEARCH_ENGINES.find(({ id }) => id === engine)?.label ?? ""}
-									emptyLabel="Automatic"
+									emptyLabel={claudeSearch ? "Claude Code" : "Automatic"}
 									ariaLabel="Search engine"
 									testid="search-engine-trigger"
 									open={open}

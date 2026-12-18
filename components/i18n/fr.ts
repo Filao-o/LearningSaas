@@ -821,6 +821,7 @@ export const FR: Dictionary = {
 		"Search": "Recherche",
 		"Search dictation languages": "Rechercher des langues de dictée",
 		"Search engine": "Moteur de recherche",
+		"search engine: Claude Code (auto)": "moteur de recherche : Claude Code (automatique)",
 		"Search fonts…": "Rechercher des polices…",
 		"Search languages…": "Rechercher des langues…",
 		"Search models…": "Rechercher des modèles…",

@@ -5,8 +5,10 @@
  * agent-layer tool both read.
  *
  * Owner decisions (2026-09-20) baked in:
- *  - NO default engine: an engine is live iff its key is present (auth
- *    store or env — env wins, keyed via server/keys.ts keyValue).
+ *  - A keyed engine is live iff its key is present (auth store or env —
+ *    env wins, keyed via server/keys.ts keyValue). With no key and no pin,
+ *    Claude Code's web search serves, when Claude Code is enabled and
+ *    installed (owner decision, 2026-12-18).
  *  - Setting a key is ALL the user does — auto-detection: explicit
  *    agent.search.engine pins the preference (when several keys are
  *    present the order is Tavily → Brave → Exa → Firecrawl → Ollama);
@@ -20,6 +22,8 @@
  */
 
 import { SEARCH_ENGINES, type SearchEngineId, type SearchHit, type SearchProvider, type SearchStatus } from "../core/search.ts";
+import { claudeCodeAvailable } from "./claude-code-config.ts";
+import { claudeCodeProvider } from "./claude-search.ts";
 import { keyValue } from "./keys.ts";
 import { effectiveSettings } from "./stores.ts";
 
@@ -250,6 +254,7 @@ export function resolveSearchEngineFor(
 	pinned: SearchEngineId | undefined,
 	/** Per-engine live keys (absent engine = absent property is fine). */
 	keys: Partial<Record<SearchEngineId, string | undefined>>,
+	claudeCode = false,
 ): SearchStatus & { key: string | null } {
 	const pinnedKey = pinned ? keys[pinned] ?? null : null;
 	if (pinned) {
@@ -267,6 +272,7 @@ export function resolveSearchEngineFor(
 		const key = keys[id] ?? null;
 		if (key) return { available: true, engine: id, reason: `search engine: ${id} (auto)`, key };
 	}
+	if (claudeCode) return { available: true, engine: "claude-code", reason: "search engine: Claude Code (auto)", key: null };
 	return {
 		available: false,
 		engine: null,
@@ -282,6 +288,7 @@ export function searchStatus(): SearchStatus {
 	const { available, engine, reason } = resolveSearchEngineFor(
 		effectiveSettings().agent.search?.engine,
 		engineKeys(),
+		claudeCodeAvailable(),
 	);
 	return { available, engine, reason };
 }
@@ -295,7 +302,8 @@ export function searchAvailable(): boolean {
  *  the tool layer (Teacher stream) calls this once per search, so key
  *  rotations take effect immediately. */
 export function searchProvider(): SearchProvider | null {
-	const resolved = resolveSearchEngineFor(effectiveSettings().agent.search?.engine, engineKeys());
+	const resolved = resolveSearchEngineFor(effectiveSettings().agent.search?.engine, engineKeys(), claudeCodeAvailable());
+	if (resolved.engine === "claude-code") return claudeCodeProvider();
 	if (!resolved.available || !resolved.key) return null;
 	switch (resolved.engine) {
 		case "tavily":

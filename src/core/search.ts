@@ -39,6 +39,10 @@ export const SEARCH_ENGINES = [
 
 export type SearchEngineId = (typeof SEARCH_ENGINES)[number]["id"];
 
+/** A live engine: a keyed one, or Claude Code's own web search, the keyless
+ *  fallback used when no engine is keyed or pinned (never pinnable). */
+export type ActiveSearchEngine = SearchEngineId | "claude-code";
+
 /** The read/write guards' membership check (settings record + PUT body). */
 export function isSearchEngineId(value: unknown): value is SearchEngineId {
 	return SEARCH_ENGINES.some((engine) => engine.id === value);
@@ -49,7 +53,7 @@ export function isSearchEngineId(value: unknown): value is SearchEngineId {
  *  callers see only this. `search` throws on failure (adapters map HTTP
  *  errors to clear Error messages); the tool layer catches and reports. */
 export interface SearchProvider {
-	id: SearchEngineId;
+	id: ActiveSearchEngine;
 	search(query: string, count: number): Promise<SearchHit[]>;
 }
 
@@ -58,7 +62,7 @@ export interface SearchProvider {
 export interface SearchStatus {
 	available: boolean;
 	/** The active engine (null when unavailable). */
-	engine: SearchEngineId | null;
+	engine: ActiveSearchEngine | null;
 	/** The one-line reason for the state (status text for the UI). */
 	reason: string;
 }
