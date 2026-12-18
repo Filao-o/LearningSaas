@@ -1237,6 +1237,15 @@ function SessionsSidebar() {
 export function AppShell({ children }: { children: React.ReactNode }) {
 	const [contentRoot, setContentRoot] = useState<HTMLElement | null>(null);
 	const pathname = usePathname();
+	// The mobile screens (/m) bring their own chrome: no sidebar, no drop zone,
+	// no desktop shortcuts.
+	if (pathname === "/m" || pathname.startsWith("/m/")) {
+		return (
+			<InteractionLayersProvider><SettingsDialogProvider>
+				<main className="min-w-0 flex-1">{children}</main>
+			</SettingsDialogProvider></InteractionLayersProvider>
+		);
+	}
 	return (
 		<HostRouteLifetimeProvider pathname={pathname}>
 		<HostContentRootContext.Provider value={contentRoot}>
