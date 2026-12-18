@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $start = Join-Path $PSScriptRoot 'start.ps1'
-$icon = Join-Path $PSScriptRoot 'app.ico'
+$icon = Join-Path $PSScriptRoot 'learningsaas.ico'
 $desktopLink = Join-Path ([Environment]::GetFolderPath('Desktop')) 'LearningSaas.lnk'
 $startupLink = Join-Path ([Environment]::GetFolderPath('Startup')) 'LearningSaas.lnk'
 
