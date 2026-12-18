@@ -1,4 +1,4 @@
-# Demarre LearnHarness (cache, sur ce PC uniquement : 127.0.0.1:3000).
+# Demarre LearningSaas (cache, sur ce PC uniquement : 127.0.0.1:3000).
 #   powershell -ExecutionPolicy Bypass -File start.ps1 [-Open]
 [CmdletBinding()]
 param([switch]$Open, [int]$Port = 3000)
@@ -9,7 +9,7 @@ $url = "http://127.0.0.1:$Port"
 function Test-Up { try { (Invoke-WebRequest -Uri "$url/" -UseBasicParsing -TimeoutSec 3).StatusCode -eq 200 } catch { $false } }
 
 if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
-	Write-Host "LearnHarness tourne deja."
+	Write-Host "LearningSaas tourne deja."
 } else {
 	if (-not (Test-Path (Join-Path $root '.next'))) { Write-Host "Application non compilee : lance d'abord install.ps1." -ForegroundColor Red; exit 1 }
 	# Claude Code doit etre trouvable (claude.exe).
@@ -27,6 +27,6 @@ if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyCon
 		-RedirectStandardOutput (Join-Path $root 'lh-server.log') -RedirectStandardError (Join-Path $root 'lh-server-errors.log')
 	for ($i = 0; $i -lt 60 -and -not (Test-Up); $i++) { Start-Sleep -Seconds 1 }
 	if (-not (Test-Up)) { Write-Host "Le demarrage a echoue. Regarde $root\lh-server-errors.log" -ForegroundColor Red; exit 1 }
-	Write-Host "LearnHarness demarre : $url"
+	Write-Host "LearningSaas demarre : $url"
 }
 if ($Open) { Start-Process $url }

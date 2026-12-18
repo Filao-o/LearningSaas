@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installation de LearnHarness (fork LearningSaas) sur macOS, avec TON Claude Code.
+# Installation de LearningSaas (fork LearningSaas) sur macOS, avec TON Claude Code.
 #
 #   bash install.sh [--dir DOSSIER] [--yes] [--skip-phone] [--no-shortcut] [--no-launch]
 #
@@ -64,15 +64,15 @@ if ! have claude; then
 	have claude || die "claude introuvable après installation. Ferme ce Terminal, rouvre-en un et relance le script."
 fi
 echo "    Claude Code $(claude --version 2>/dev/null)"
-# LearnHarness refuse un Claude Code plus ancien que ce minimum (src/core/contracts/claude-code.ts).
+# LearningSaas refuse un Claude Code plus ancien que ce minimum (src/core/contracts/claude-code.ts).
 MIN_CLAUDE="2.1.259"
 CLAUDE_VERSION="$(claude --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)"
 if ! node -e 'const p=(v)=>String(v||"0").split(".").map(Number);const a=p(process.argv[1]),b=p(process.argv[2]);for(let i=0;i<3;i++){if((a[i]||0)!==(b[i]||0))process.exit((a[i]||0)>(b[i]||0)?0:1)}process.exit(0)' "$CLAUDE_VERSION" "$MIN_CLAUDE"; then
-	warn "Claude Code ${CLAUDE_VERSION:-inconnu} est trop ancien pour LearnHarness (minimum $MIN_CLAUDE)."
+	warn "Claude Code ${CLAUDE_VERSION:-inconnu} est trop ancien pour LearningSaas (minimum $MIN_CLAUDE)."
 	if ask "Le mettre à jour maintenant (claude update) ?"; then
 		claude update || warn "La mise à jour a échoué : lance « claude update » toi-même, puis relance ce script."
 	else
-		warn "Sans mise à jour, LearnHarness refusera d'utiliser Claude Code."
+		warn "Sans mise à jour, LearningSaas refusera d'utiliser Claude Code."
 	fi
 fi
 case "$(command -v claude)" in
@@ -107,7 +107,7 @@ chmod +x "$DIR"/scripts/mac/*.sh 2>/dev/null
 # --- 4. Installation et compilation ----------------------------------------------
 cd "$DIR" || die "Dossier introuvable : $DIR"
 if lsof -nP -iTCP:3000 -sTCP:LISTEN -t >/dev/null 2>&1; then
-	warn "Un programme écoute déjà sur le port 3000 : si c'est LearnHarness, je l'arrête avant de recompiler."
+	warn "Un programme écoute déjà sur le port 3000 : si c'est LearningSaas, je l'arrête avant de recompiler."
 	"$DIR/scripts/mac/stop.sh"
 fi
 say "Installation des dépendances (quelques minutes)"
@@ -142,7 +142,7 @@ if [ "$SKIP_PHONE" = 0 ]; then
 					printf '%s' "$SERVE" | grep -q ":$p " || { PORT="$p"; break; }
 				done
 				[ -n "$PORT" ] || die "Aucun port libre entre 10000 et 10010 pour Tailscale."
-				if ask "Rendre LearnHarness accessible depuis tes appareils Tailscale (tailscale serve, port $PORT) ? Seuls tes appareils connectés y accèdent, mais sans mot de passe."; then
+				if ask "Rendre LearningSaas accessible depuis tes appareils Tailscale (tailscale serve, port $PORT) ? Seuls tes appareils connectés y accèdent, mais sans mot de passe."; then
 					"$TS" serve --bg "--https=$PORT" http://127.0.0.1:3000 || { warn "tailscale serve a échoué (le HTTPS doit peut-être être activé dans la console Tailscale : suis le lien affiché ci-dessus), puis relance."; PORT=""; }
 				else PORT=""; fi
 			fi
@@ -153,22 +153,22 @@ fi
 
 # --- 6. Raccourci Bureau ------------------------------------------------------------
 if [ "$NO_SHORTCUT" = 0 ] && [ -d "$HOME/Desktop" ]; then
-	if ask "Créer un raccourci « LearnHarness » sur le Bureau ?"; then
-		printf '#!/bin/bash\n"%s/scripts/mac/start.sh" --open\n' "$DIR" > "$HOME/Desktop/LearnHarness.command"
-		chmod +x "$HOME/Desktop/LearnHarness.command"
-		say "Raccourci créé : ~/Desktop/LearnHarness.command"
+	if ask "Créer un raccourci « LearningSaas » sur le Bureau ?"; then
+		printf '#!/bin/bash\n"%s/scripts/mac/start.sh" --open\n' "$DIR" > "$HOME/Desktop/LearningSaas.command"
+		chmod +x "$HOME/Desktop/LearningSaas.command"
+		say "Raccourci créé : ~/Desktop/LearningSaas.command"
 	fi
 fi
 
 # --- 7. Fin ---------------------------------------------------------------------------
 echo
 say "Installation terminée."
-echo "    Démarrer : double-clic sur LearnHarness.command (Bureau), ou  $DIR/scripts/mac/start.sh --open"
+echo "    Démarrer : double-clic sur LearningSaas.command (Bureau), ou  $DIR/scripts/mac/start.sh --open"
 echo "    Arrêter  : $DIR/scripts/mac/stop.sh"
 echo "    Mettre à jour : relance install.sh"
 [ -n "$PHONE_URL" ] && echo "    Téléphone (Tailscale activé dessus) : $PHONE_URL"
 echo
-echo "    Premier lancement : dans LearnHarness, Settings > Providers > External CLI > Claude Code :"
+echo "    Premier lancement : dans LearningSaas, Settings > Providers > External CLI > Claude Code :"
 echo "    active-le, clique « Check again », puis choisis un modèle (sonnet)."
 [ "$NO_LAUNCH" = 0 ] && "$DIR/scripts/mac/start.sh" --open
 exit 0

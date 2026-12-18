@@ -49,7 +49,7 @@ afterEach(async () => {
 test("initial off toggle hides the enabled-only native permissions caveat and discovery", () => {
 	const html = renderToStaticMarkup(<AntigravityInstallationStatus />);
 	assert.match(html, /aria-checked="false"/);
-	assert(!html.includes("LearnHarness approval"));
+	assert(!html.includes("LearningSaas approval"));
 	assert(!html.includes("Check again"));
 });
 
@@ -65,14 +65,14 @@ test("missing opt-in is off, persisted enable precedes version check, explicit r
 	assert.match(document.body.textContent ?? "", /no background process required/);
 	assert.match(document.body.textContent ?? "", /not a guarantee of quota or successful inference/);
 	assert.match(document.body.textContent ?? "", /Antigravity controls billing/);
-	assert.match(document.body.textContent ?? "", /Actions already allowed by the CLI may not request LearnHarness approval/);
+	assert.match(document.body.textContent ?? "", /Actions already allowed by the CLI may not request LearningSaas approval/);
 	assert(document.querySelector("strong")?.textContent?.includes("Install and sign in"));
 	assert.equal(document.querySelector("a")?.getAttribute("href"), "https://antigravity.google/docs/getting-started");
 	await act(async () => button()!.click());
 	assert.equal(label(), "Version 1.5.28 · 2 models discovered");
 	await act(async () => toggle().click());
 	assert.equal(toggle().getAttribute("aria-checked"), "false"); assert(!button()); assert.equal(label(), undefined);
-	assert(!(document.body.textContent ?? "").includes("LearnHarness approval"));
+	assert(!(document.body.textContent ?? "").includes("LearningSaas approval"));
 	assert.equal(calls.filter(call => call.startsWith("GET /api/antigravity")).length, 2);
 });
 

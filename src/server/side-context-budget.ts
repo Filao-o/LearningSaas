@@ -6,7 +6,7 @@ import { buildAcpPromptBlocks } from "../agent/antigravity/acp-agent.ts";
 import { asAgentMessages } from "../core/native-messages.ts";
 import { COMPACTION_RESERVE_TOKENS } from "../core/compaction.ts";
 
-export const ANTIGRAVITY_SIDE_CONTEXT_BUDGET_ERROR = "New side-chat exchanges cannot fit within the reported native Antigravity context budget. The tutor paused before sending them. Completed work and pending exchanges have been kept; LearnHarness does not compact the native session.";
+export const ANTIGRAVITY_SIDE_CONTEXT_BUDGET_ERROR = "New side-chat exchanges cannot fit within the reported native Antigravity context budget. The tutor paused before sending them. Completed work and pending exchanges have been kept; LearningSaas does not compact the native session.";
 
 /** The latest successful report must belong to the synchronized native prefix
  * or this run's admitted native prompt. Neither cumulative usage, catalogue

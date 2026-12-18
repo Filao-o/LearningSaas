@@ -1,4 +1,4 @@
-# Installation de LearnHarness (fork LearningSaas) sur Windows, avec TON Claude Code.
+# Installation de LearningSaas (fork LearningSaas) sur Windows, avec TON Claude Code.
 #
 #   powershell -ExecutionPolicy Bypass -File install.ps1
 #
@@ -63,21 +63,21 @@ if (-not (Have 'claude.exe')) {
 		if ($LASTEXITCODE -ne 0) { Stop-Install "L'installation de Claude Code a echoue." }
 	}
 	if (Test-Path (Join-Path $claudeDir 'claude.exe')) {
-		Say "Ajout de claude.exe au PATH de ton compte (LearnHarness refuse le raccourci claude.cmd)"
+		Say "Ajout de claude.exe au PATH de ton compte (LearningSaas refuse le raccourci claude.cmd)"
 		Add-UserPath $claudeDir
 	}
 }
 if (-not (Have 'claude.exe')) { Stop-Install "claude.exe introuvable. Installe Claude Code puis relance le script." }
 Write-Host ("    Claude Code " + (& claude.exe --version))
-# LearnHarness refuse un Claude Code plus ancien que ce minimum (src/core/contracts/claude-code.ts).
+# LearningSaas refuse un Claude Code plus ancien que ce minimum (src/core/contracts/claude-code.ts).
 $minClaude = [version]'2.1.259'
 $claudeVersion = [regex]::Match([string](& claude.exe --version), '\d+\.\d+\.\d+').Value
 if (-not $claudeVersion -or ([version]$claudeVersion) -lt $minClaude) {
-	Warn "Claude Code $claudeVersion est trop ancien pour LearnHarness (minimum $minClaude)."
+	Warn "Claude Code $claudeVersion est trop ancien pour LearningSaas (minimum $minClaude)."
 	if (Ask "Le mettre a jour maintenant (claude update) ?") {
 		& claude.exe update
 		if ($LASTEXITCODE -ne 0) { Warn "La mise a jour a echoue : lance 'claude update' toi-meme, puis relance ce script." }
-	} else { Warn "Sans mise a jour, LearnHarness refusera d'utiliser Claude Code." }
+	} else { Warn "Sans mise a jour, LearningSaas refusera d'utiliser Claude Code." }
 }
 
 $status = $null
@@ -111,7 +111,7 @@ if (Test-Path (Join-Path $Dir '.git')) {
 Push-Location $Dir
 try {
 	$serverWasRunning = [bool](Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue)
-	if ($serverWasRunning) { Warn "LearnHarness tourne deja : je l'arrete avant de recompiler."; & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Dir 'scripts\windows\stop.ps1') }
+	if ($serverWasRunning) { Warn "LearningSaas tourne deja : je l'arrete avant de recompiler."; & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Dir 'scripts\windows\stop.ps1') }
 	Say "Installation des dependances (quelques minutes)"
 	& npm.cmd ci
 	if ($LASTEXITCODE -ne 0) { Stop-Install "npm ci a echoue." }
@@ -149,7 +149,7 @@ if (-not $SkipPhone) {
 			else {
 				foreach ($p in 10000..10010) { if ($serveStatus -notmatch ":$p ") { $port = $p; break } }
 				if (-not $port) { Stop-Install "Aucun port libre entre 10000 et 10010 pour Tailscale." }
-				if (Ask "Rendre LearnHarness accessible depuis tes appareils Tailscale (tailscale serve, port $port) ? Seuls tes appareils connectes y accedent, mais sans mot de passe.") {
+				if (Ask "Rendre LearningSaas accessible depuis tes appareils Tailscale (tailscale serve, port $port) ? Seuls tes appareils connectes y accedent, mais sans mot de passe.") {
 					& $ts serve --bg "--https=$port" 'http://127.0.0.1:3000'
 					if ($LASTEXITCODE -ne 0) { Warn "tailscale serve a echoue (le HTTPS doit peut-etre etre active dans la console Tailscale : suis le lien affiche ci-dessus), puis relance."; $port = $null }
 				} else { $port = $null }
@@ -161,8 +161,8 @@ if (-not $SkipPhone) {
 
 # --- 6. Raccourci Bureau ----------------------------------------------------------
 if (-not $NoShortcut) {
-	if (Ask "Creer un raccourci 'LearnHarness' sur le Bureau ?") {
-		$lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'LearnHarness.lnk'
+	if (Ask "Creer un raccourci 'LearningSaas' sur le Bureau ?") {
+		$lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'LearningSaas.lnk'
 		$shell = New-Object -ComObject WScript.Shell
 		$sc = $shell.CreateShortcut($lnk)
 		$sc.TargetPath = (Get-Command powershell.exe).Source
@@ -181,7 +181,7 @@ Write-Host "    Arreter  : powershell -ExecutionPolicy Bypass -File `"$Dir\scrip
 Write-Host "    Mettre a jour : relance install.ps1"
 if ($phoneUrl) { Write-Host "    Telephone (Tailscale active dessus) : $phoneUrl" }
 Write-Host ""
-Write-Host "    Premier lancement : dans LearnHarness, Settings > Providers > External CLI > Claude Code :"
+Write-Host "    Premier lancement : dans LearningSaas, Settings > Providers > External CLI > Claude Code :"
 Write-Host "    active-le, clique 'Check again', puis choisis un modele (sonnet)."
 if (-not $NoLaunch) {
 	& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Dir 'scripts\windows\start.ps1') -Open

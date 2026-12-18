@@ -1,4 +1,4 @@
-# Arrete LearnHarness (uniquement le serveur lance depuis ce dossier).
+# Arrete LearningSaas (uniquement le serveur lance depuis ce dossier).
 #   powershell -ExecutionPolicy Bypass -File stop.ps1
 param([int]$Port = 3000)
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
@@ -12,5 +12,5 @@ foreach ($c in @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorActio
 		Write-Host "Le port $Port est utilise par un autre programme (PID $($c.OwningProcess)) : je n'y touche pas." -ForegroundColor Yellow
 	}
 }
-if ($stopped) { Write-Host "LearnHarness arrete." } else { Write-Host "LearnHarness ne tournait pas." }
+if ($stopped) { Write-Host "LearningSaas arrete." } else { Write-Host "LearningSaas ne tournait pas." }
 Write-Host "Pour couper aussi l'acces telephone : tailscale serve status, puis tailscale serve --https=<port> off"

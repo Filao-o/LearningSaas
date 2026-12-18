@@ -664,7 +664,7 @@ test("aggregate ACP action diagnostics count distinct observed IDs, classify exa
 	assert.doesNotMatch(lines.join("\n"), /private-|PRIVATE|ask_user_question|mcp_learnharness/);
 });
 
-test("tool-free setup omits eager MCP metadata; MCP-only setup requests exactly LearnHarness", async () => {
+test("tool-free setup omits eager MCP metadata; MCP-only setup requests exactly LearningSaas", async () => {
 	for (const tools of [[], [askUserQuestionTool]]) {
 		const fixture = fakeAgy((message, respond, update) => {
 			if (message.method === "session/prompt") { update(text("answer")); respond({ stopReason: "end_turn" }); }

@@ -51,7 +51,7 @@ function appendToolResult(blocks: AcpContentBlock[], message: ToolResultMessage)
 }
 
 /**
- * Convert a LearnHarness transcript into ACP prompt ContentBlocks.
+ * Convert a LearningSaas transcript into ACP prompt ContentBlocks.
  * Single user turn passes through cleanly; multi-turn history is formatted as
  * labelled transcript sections so fresh/replayed ACP sessions preserve context
  * and attached images.

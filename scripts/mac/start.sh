@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Démarre LearnHarness en arrière-plan, sur ce Mac uniquement (127.0.0.1:3000).
+# Démarre LearningSaas en arrière-plan, sur ce Mac uniquement (127.0.0.1:3000).
 #   start.sh [--open] [--port N]
 set -u
 ROOT="$(cd "$(dirname "$0")/../.." && pwd -P)"
@@ -19,7 +19,7 @@ up() { [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 "$URL/" 2>/dev/n
 open_url() { if command -v open >/dev/null 2>&1; then open "$URL"; elif command -v xdg-open >/dev/null 2>&1; then xdg-open "$URL"; fi; }
 
 if listening; then
-	echo "LearnHarness tourne déjà."
+	echo "LearningSaas tourne déjà."
 else
 	[ -d "$ROOT/.next" ] || { echo "Application non compilée : lance d'abord install.sh." >&2; exit 1; }
 	[ -n "${ANTHROPIC_API_KEY:-}" ] && echo "Note : ANTHROPIC_API_KEY est définie, Claude Code facturera cette clé API."
@@ -34,7 +34,7 @@ else
 	nohup npm start -- -H 127.0.0.1 -p "$PORT" >"$ROOT/lh-server.log" 2>"$ROOT/lh-server-errors.log" </dev/null &
 	for _ in $(seq 1 60); do up && break; sleep 1; done
 	up || { echo "Le démarrage a échoué. Regarde $ROOT/lh-server-errors.log" >&2; exit 1; }
-	echo "LearnHarness démarré : $URL"
+	echo "LearningSaas démarré : $URL"
 fi
 [ "$OPEN" = 1 ] && open_url
 exit 0

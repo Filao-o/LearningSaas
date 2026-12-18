@@ -1,6 +1,6 @@
 // RFC 4122 version 4 UUID from crypto.getRandomValues. Browsers expose
 // crypto.randomUUID only in secure contexts (https, localhost), so it is
-// undefined when LearnHarness is opened over plain http from another device.
+// undefined when LearningSaas is opened over plain http from another device.
 export function uuid() {
   const b = crypto.getRandomValues(new Uint8Array(16));
   b[6] = (b[6] & 0x0f) | 0x40;

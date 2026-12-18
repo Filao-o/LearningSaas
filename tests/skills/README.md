@@ -1,4 +1,4 @@
-# LearnHarness data skill tests
+# LearningSaas data skill tests
 
 Run independently of the application, with Python 3.10+ and no dependencies:
 

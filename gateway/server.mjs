@@ -1,5 +1,5 @@
-// Passerelle de comptes : connexion/inscription, puis relais vers LearnHarness.
-// Palier 1 : un seul LearnHarness en amont (UPSTREAM). Le palier 2 remplace
+// Passerelle de comptes : connexion/inscription, puis relais vers LearningSaas.
+// Palier 1 : un seul LearningSaas en amont (UPSTREAM). Le palier 2 remplace
 // upstreamFor() par « un conteneur par utilisateur ».
 import http from "node:http";
 import { fileURLToPath } from "node:url";
@@ -115,7 +115,7 @@ export function createGateway({ dbPath, upstream, trustProxy = true, secureCooki
 		// Le cookie de session de la passerelle ne va jamais en amont.
 		const rest = (req.headers.cookie ?? "").split(";").map((c) => c.trim()).filter((c) => c && !c.startsWith(`${COOKIE}=`));
 		if (rest.length) headers.cookie = rest.join("; "); else delete headers.cookie;
-		// LearnHarness vérifie que Host et Origin concordent : on les réécrit pour l'amont.
+		// LearningSaas vérifie que Host et Origin concordent : on les réécrit pour l'amont.
 		headers.host = dest.host;
 		if (headers.origin) headers.origin = dest.origin;
 		if (headers.referer) { try { const r = new URL(headers.referer); headers.referer = dest.origin + r.pathname + r.search; } catch { delete headers.referer; } }
@@ -127,7 +127,7 @@ export function createGateway({ dbPath, upstream, trustProxy = true, secureCooki
 			upRes.pipe(res);
 			upRes.on("error", () => res.destroy());
 		});
-		upReq.on("error", () => { if (!res.headersSent) html(res, 502, messagePage("Service indisponible", "LearnHarness ne répond pas pour le moment.")); else res.destroy(); });
+		upReq.on("error", () => { if (!res.headersSent) html(res, 502, messagePage("Service indisponible", "LearningSaas ne répond pas pour le moment.")); else res.destroy(); });
 		res.on("close", () => upReq.destroy());
 		req.pipe(upReq);
 	}

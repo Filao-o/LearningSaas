@@ -185,7 +185,7 @@ function finishChatRecordDeletion(chatId: string): number {
 	const jobsRemoved = stores.jobStore.deleteJobsForChat(chatId);
 	if (stores.chatStore.deleteChat(chatId)) {
 		// Retire only our local runtime/cache. The native CLI history belongs
-		// to the user's account and is never deleted with a LearnHarness chat.
+		// to the user's account and is never deleted with a LearningSaas chat.
 		void closeLiveAcpSession(chatId);
 		discardChatDeliveries(chatId);
 		clearTurnFailure(chatId);

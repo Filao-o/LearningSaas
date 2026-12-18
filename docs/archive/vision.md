@@ -1,4 +1,4 @@
-# Learning Harness — Vision & Plans
+# LearningSaas — Vision & Plans
 
 > **Historical design record, not current implementation documentation.**
 > The original decisions and plans below may be superseded or unimplemented.

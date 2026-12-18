@@ -75,7 +75,7 @@ test("Core Session Notes is staged at 0.9.0, not before the app version bump", (
 	for (const entry of [main, backend, styles]) fs.writeFileSync(path.join(code, entry), "fixture asset");
 	fs.writeFileSync(path.join(root, "core-plugins.json"), JSON.stringify([id]));
 	fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ version: "0.8.0" }));
-	assert.throws(() => buildCorePlugins(root, { run() {} }), /Requires LearnHarness 0\.9\.0/);
+	assert.throws(() => buildCorePlugins(root, { run() {} }), /Requires LearningSaas 0\.9\.0/);
 	assert.equal(fs.existsSync(path.join(root, "core-plugins")), false);
 	fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ version: "0.9.0" }));
 	buildCorePlugins(root, { run() {} });

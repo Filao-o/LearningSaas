@@ -44,7 +44,7 @@ async function directoryIdentity(path: string): Promise<string | undefined> {
 
 function occupied(path: string, failure: FailedCleanup | undefined): Error {
 	const code = failure?.code ? ` Previous cleanup error: ${failure.code}.` : "";
-	return new Error(`Antigravity's temporary working folder already exists (${basename(path)}).${code} Quit LearnHarness and stop any running Antigravity CLI sessions. In your system's temporary directory, remove that folder only if it is empty, then reopen LearnHarness and retry.`);
+	return new Error(`Antigravity's temporary working folder already exists (${basename(path)}).${code} Quit LearningSaas and stop any running Antigravity CLI sessions. In your system's temporary directory, remove that folder only if it is empty, then reopen LearningSaas and retry.`);
 }
 
 async function removeRetiredEmptyDirectory(path: string, identity: string): Promise<boolean> {

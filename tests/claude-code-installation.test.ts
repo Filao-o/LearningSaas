@@ -138,8 +138,8 @@ for (const [first, second, version] of [
 	});
 	await assert.rejects(launch([], options) as Promise<unknown>, (error) => error instanceof ClaudeLaunchError &&
 		error.message === (version
-			? `Claude Code ${version} requires an update. LearnHarness requires at least 2.1.259; update Claude Code outside LearnHarness.`
-			: "Claude Code's version could not be checked. Check your installation outside LearnHarness and try again."));
+			? `Claude Code ${version} requires an update. LearningSaas requires at least 2.1.259; update Claude Code outside LearningSaas.`
+			: "Claude Code's version could not be checked. Check your installation outside LearningSaas and try again."));
 	assert.deepEqual(probes, candidates);
 });
 

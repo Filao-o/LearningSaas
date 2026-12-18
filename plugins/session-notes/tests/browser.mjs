@@ -1,4 +1,4 @@
-/** Functional smoke in the actual LearnHarness right panel. Font mocking is only
+/** Functional smoke in the actual LearningSaas right panel. Font mocking is only
  * for this offline behavior check; this script does not judge appearance. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -17,7 +17,7 @@ const plugin = path.join(root, "core-plugins/session-notes");
 const chrome = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 assert.ok(fs.existsSync(chrome), "Set CHROME_PATH to local Chrome/Chromium");
 assert.ok(fs.lstatSync(plugin, { throwIfNoEntry: false })?.isDirectory() && fs.existsSync(path.join(plugin, "manifest.json")),
-  "Stage Session Notes with npm run plugins:build-core on LearnHarness 0.9.0 or later");
+  "Stage Session Notes with npm run plugins:build-core on LearningSaas 0.9.0 or later");
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "lh-session-notes-"));
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 let server, browser, logs = "";

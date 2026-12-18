@@ -19,7 +19,7 @@ export async function antigravityInstallationResponse(
 		|| request.headers.get("x-learnharness-antigravity") !== "1"
 		|| request.headers.get("sec-fetch-site") === "cross-site"
 		|| (supplied !== null && supplied !== origin)) {
-		return Response.json({ error: "Antigravity checks require a same-origin LearnHarness request." }, { status: 403, headers });
+		return Response.json({ error: "Antigravity checks require a same-origin LearningSaas request." }, { status: 403, headers });
 	}
 	if (!enabled()) return Response.json({ error: "Antigravity is disabled." }, { status: 403, headers });
 	return Response.json(await inspect(new URL(request.url).searchParams.get("refresh") !== "cached"), { headers });

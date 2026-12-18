@@ -1,4 +1,4 @@
-# LearnHarness 0.8.0 catalog consumer
+# LearningSaas 0.8.0 catalog consumer
 
 `community-catalog.ts` is an unmodified copy of `src/core/community-catalog.ts`
 from tag `v0.8.0` (commit `0aecb368fd47d4ad679949664c581cff74f9cce2`,

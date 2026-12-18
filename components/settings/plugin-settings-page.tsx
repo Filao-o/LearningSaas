@@ -112,7 +112,7 @@ function CommunityUpdateSettings({ id, reportedError }: { id: string; reportedEr
 		</div>
 		{failure && <p role="alert" className="break-words text-xs text-destructive">{failure}</p>}
 		{suppressedVersion && <p className="break-words text-xs text-muted-foreground">Version {suppressedVersion} couldn’t be updated. Automatic updates won’t retry that version on this build. Choose Update now to try again.</p>}
-		{automaticUpdates !== undefined && <SettingsRow label="Automatic updates" hint="Turning this on checks for updates at startup and at most daily. Verified updates finish the next time LearnHarness starts.">
+		{automaticUpdates !== undefined && <SettingsRow label="Automatic updates" hint="Turning this on checks for updates at startup and at most daily. Verified updates finish the next time LearningSaas starts.">
 			<Toggle label="Automatic updates" checked={automaticUpdates} disabled={savingAutomatic} onChange={enabled => void setAutomatic(enabled)} />
 		</SettingsRow>}
 		{automaticError && <p role="alert" className="break-words text-xs text-destructive">{automaticError}</p>}

@@ -268,7 +268,7 @@ test("harmless discovery is inert, but an invalid tool transport call revokes na
 		const badCall = await fetch(server.mcpServer.url, { method: "POST", headers, body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "unknown" } }) });
 		assert.equal((await badCall.json()).error.code, -32602);
 		assert.equal(errors.length, 1);
-		assert.match(errors[0]!.message, /Unknown LearnHarness tool/);
+		assert.match(errors[0]!.message, /Unknown LearningSaas tool/);
 		assert.equal((await rpc(server).call(fixture.name)).isError, true);
 		assert.equal(executions, 1);
 	} finally {

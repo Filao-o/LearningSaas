@@ -444,7 +444,7 @@ function baseAgentOptions(kind: AgentKind, opts: AgentBuildOptions, tools: Agent
 		},
 	}, {
 		chatId: opts.chatId, onUsage: opts.onUsage, runAcp: opts.runAcp, ...opts.acpResume,
-		// Main tutoring/practice turns must actually reply or call a LearnHarness
+		// Main tutoring/practice turns must actually reply or call a LearningSaas
 		// tool. Background and worker adapters have independent completion rules.
 		requireVisibleReply: nativeAcp && !!opts.chatId,
 		onPromptDispatched: opts.onNativePromptDispatched,

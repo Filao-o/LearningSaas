@@ -263,10 +263,10 @@ function sendJson(res: http.ServerResponse, status: number, payload: unknown): b
 }
 
 /**
- * Standard, direct-execution MCP server for LearnHarness domain tools.
+ * Standard, direct-execution MCP server for LearningSaas domain tools.
  * Each admitted call executes inside its MCP request; agy remains in full
  * control of model inference and its agent loop. Calls are serialized because
- * LearnHarness tools share run-local state and a successful question pose
+ * LearningSaas tools share run-local state and a successful question pose
  * closes admission even if other MCP requests are queued. MCP does not expose
  * a reliable model-issued batch boundary, so queued calls cannot be treated
  * as sibling calls after a clean stop.
@@ -280,7 +280,7 @@ export async function createDirectMcpServer(tools: readonly AgentTool<any, any>[
 	const registryJson = JSON.stringify(tools.map(toMcpTool));
 	const mcpTools = JSON.parse(registryJson) as McpTool[];
 	if (new Set(mcpTools.map(tool => tool.name)).size !== mcpTools.length || !ListToolsResultSchema.safeParse({ tools: mcpTools }).success) {
-		throw new Error("LearnHarness cannot advertise an invalid MCP tool registry");
+		throw new Error("LearningSaas cannot advertise an invalid MCP tool registry");
 	}
 	// Opt-in aggregate diagnostics, once per setup/admission/retirement. Never
 	// include tool names, wire data, arguments, messages, IDs, headers or URLs.
@@ -329,13 +329,13 @@ export async function createDirectMcpServer(tools: readonly AgentTool<any, any>[
 		};
 		const check = () => {
 			if (signal.aborted) settle(new Error("Operation aborted"));
-			else if (closed) settle(new Error("LearnHarness MCP server closed during setup"));
+			else if (closed) settle(new Error("LearningSaas MCP server closed during setup"));
 			else if (setupFailure) settle(setupFailure);
 			else if (listed && pendingSetupRequests === 0) settle();
 		};
 		const timer = setTimeout(() => settle(new Error(listed
 			? "Antigravity MCP setup requests did not finish before admission"
-			: "Antigravity did not fetch the current LearnHarness MCP tool list during session setup")), timeoutMs);
+			: "Antigravity did not fetch the current LearningSaas MCP tool list during session setup")), timeoutMs);
 		setupWaiters.add(check);
 		signal.addEventListener("abort", check, { once: true });
 		check();
@@ -479,7 +479,7 @@ export async function createDirectMcpServer(tools: readonly AgentTool<any, any>[
 		}
 		if (!turn || !isActive()) {
 			reject("inactive");
-			callError("No active LearnHarness turn");
+			callError("No active LearningSaas turn");
 			return;
 		}
 		// These are broken MCP transport calls, not normal tool/schema
@@ -492,7 +492,7 @@ export async function createDirectMcpServer(tools: readonly AgentTool<any, any>[
 		const tool = turn.tools.get(name);
 		if (!tool) {
 			reject("unknownTool");
-			invalidCall(`Unknown LearnHarness tool: ${name}`);
+			invalidCall(`Unknown LearningSaas tool: ${name}`);
 			return;
 		}
 		const args = params?.arguments === undefined ? {} : params.arguments;
@@ -592,11 +592,11 @@ export async function createDirectMcpServer(tools: readonly AgentTool<any, any>[
 		},
 		waitForToolList,
 		beginTurn: (nextTools, callbacks) => {
-			if (closed || admitted) throw new Error("LearnHarness MCP server is single-turn; create a new server for the next turn");
+			if (closed || admitted) throw new Error("LearningSaas MCP server is single-turn; create a new server for the next turn");
 			if (setupFailure) throw setupFailure;
-			if (!listed) throw new Error("LearnHarness MCP tool list was not fetched during session setup");
-			if (pendingSetupRequests !== 0) throw new Error("LearnHarness MCP setup requests still pending");
-			if (JSON.stringify(nextTools.map(toMcpTool)) !== registryJson) throw new Error("LearnHarness MCP tool registry changed after session setup");
+			if (!listed) throw new Error("LearningSaas MCP tool list was not fetched during session setup");
+			if (pendingSetupRequests !== 0) throw new Error("LearningSaas MCP setup requests still pending");
+			if (JSON.stringify(nextTools.map(toMcpTool)) !== registryJson) throw new Error("LearningSaas MCP tool registry changed after session setup");
 			admitted = true;
 			log("mcp.admission", { registryTools, listRequests, listResponses });
 			currentTurn = {

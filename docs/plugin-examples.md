@@ -92,7 +92,7 @@ the source export does not supply a toolchain or installed dependencies. Consult
 A copied SDK by itself is not sufficient for typechecking without those prerequisites.
 
 `npm run sdk` is **checkout-only**: it invokes
-`../../scripts/build-plugin-types.mjs` from a LearnHarness source checkout with its
+`../../scripts/build-plugin-types.mjs` from a LearningSaas source checkout with its
 dependencies. That host generator is not supplied in the downloaded kit; use the
 copy step above there. Flashcards is JavaScript and does not need `.sdk/` at all.
 

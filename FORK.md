@@ -35,6 +35,12 @@ Based on upstream commit `61b221dd` (2026-12-16).
 - 2026-12-17: phone review against the web-design-guidelines checklist: full-screen Settings with a
   scrolling section strip, finger-sized targets on touch screens, `touch-action: manipulation`, tap highlight,
   overscroll containment, no auto-focus on touch devices, theme-color from the active theme, smaller titles.
+- 2026-12-17: product renamed LearningSaas in every displayed text, document, link and the npm package name;
+  links to the original repository, website and chat server were replaced or removed (README, SECURITY,
+  CONTRIBUTING rewritten for this repository). Kept on purpose: this file, `LICENSE`, the per-plugin
+  `LICENSE`/`THIRD-PARTY.md` files, the `author` field of `package.json`, the git history, internal
+  identifiers (`learnharness-plugin-api`, `x-learnharness-*` headers, `lh-`/`LH_` prefixes) and the community
+  plugin catalog feed, which is still read from the original project's site.
 
 Work in progress: turning the local app into a hosted service (accounts, per-user
 isolation, environment-based configuration). Network users of a hosted deployment

@@ -1,10 +1,10 @@
 # Passerelle de comptes (palier 1)
 
-Place un login email + mot de passe devant LearnHarness. Aucune dépendance :
+Place un login email + mot de passe devant LearningSaas. Aucune dépendance :
 Node 24 (module `node:sqlite` intégré).
 
 ```
-navigateur ──> passerelle (127.0.0.1:8080) ──> LearnHarness (127.0.0.1:3000)
+navigateur ──> passerelle (127.0.0.1:8080) ──> LearningSaas (127.0.0.1:3000)
 ```
 
 ## Lancer
@@ -33,11 +33,11 @@ déconnexion : `/_auth/account`.
 Mots de passe en scrypt, sessions aléatoires (seul leur hash est stocké), cookie
 HttpOnly + SameSite=Lax, limitation des essais, envois de formulaires refusés
 depuis un autre site, redirection après connexion limitée aux chemins du site,
-cookie de session jamais transmis à LearnHarness.
+cookie de session jamais transmis à LearningSaas.
 
 ## Limite du palier 1
 
-Tous les comptes partagent le même LearnHarness en amont, donc les mêmes
+Tous les comptes partagent le même LearningSaas en amont, donc les mêmes
 données. L'isolation par utilisateur (un conteneur chacun) est le palier 2 :
 ne pas ouvrir cette passerelle à des testeurs avant.
 

@@ -76,7 +76,7 @@ export function buildAcpPromptBlocks(messages: readonly AgentMessage[]): AcpCont
 	return toAcpPromptBlocks(toLlmMessages(messages));
 }
 
-/** Only explicitly identified LearnHarness MCP tools may receive permission. */
+/** Only explicitly identified LearningSaas MCP tools may receive permission. */
 export function isLearnHarnessPermissionRequest(params: Record<string, unknown>, activeTools: readonly { name: string }[]): boolean {
 	const toolCall = params.toolCall as { name?: unknown; title?: unknown } | undefined;
 	// A display title is not an identity. Native AGY may omit the name;
@@ -409,7 +409,7 @@ export interface AcpFrontendOptions {
 	/** Managed plugin host's declared input tools, not plugin-supplied predicates. */
 	externalInputToolNames?: readonly string[];
 	/** Main tutoring host only: a successful turn must have visible text or an
-	 * actual admitted LearnHarness tool call, not merely native actions. */
+	 * actual admitted LearningSaas tool call, not merely native actions. */
 	requireVisibleReply?: boolean;
 	/** Main teaching host's exact ledger-owned annotated question tools. */
 	annotatedQuestionToolNames?: readonly string[];

@@ -1,7 +1,7 @@
-# Build a LearnHarness plugin
+# Build a LearningSaas plugin
 
 Plugins are **trusted local code**, not sandboxed extensions. Backend modules run in
-LearnHarness's Node server with filesystem/network access; frontends run in the app
+LearningSaas's Node server with filesystem/network access; frontends run in the app
 page. Install only code you trust. The API does not expose provider credentials or
 relax Electron renderer isolation.
 
@@ -37,14 +37,14 @@ explain the exact shapes. Neither requires importing private app runtime modules
 ## Quick start
 
 The primary source-development workflow is to **clone into the app's plugins directory
-and build there**. No LearnHarness repository clone is required.
+and build there**. No LearningSaas repository clone is required.
 
-1. Open **Settings → Community plugins**, exit Restricted mode, and use the folder button next to **Installed plugins** in the desktop app. In browser mode, find `plugins/` inside your LearnHarness data folder.
+1. Open **Settings → Community plugins**, exit Restricted mode, and use the folder button next to **Installed plugins** in the desktop app. In browser mode, find `plugins/` inside your LearningSaas data folder.
 2. Clone the plugin's repository into `<plugins-directory>/<plugin-id>`. The folder
    name must match `id` in its manifest, which may differ from the repository name.
 3. Follow the project's dependency setup, then run `npm run build` in that folder.
    The build writes directly to its `dist/`; no additional installation step is needed.
-4. Refresh the list and enable the plugin. Restart LearnHarness after changing
+4. Refresh the list and enable the plugin. Restart LearningSaas after changing
    already-loaded code; Refresh discovers packages, not hot-reloaded JavaScript.
 
 For a project that provides a lockfile and build script:
@@ -57,12 +57,12 @@ npm run build
 ```
 
 Only build code you trust: dependency installation and build scripts execute local code.
-LearnHarness itself runs no npm commands. Builds must preserve sibling `data/`.
+LearningSaas itself runs no npm commands. Builds must preserve sibling `data/`.
 
 For a new plugin, use **Settings → Community plugins → Download authoring skill**.
 Extract the ZIP, then give the whole `learnharness-plugins/` folder to your coding agent
 and ask it to read `SKILL.md`. Its README explains agent setup. The included SDK works
-without a LearnHarness checkout; plugin build tools/dependencies are installed separately.
+without a LearningSaas checkout; plugin build tools/dependencies are installed separately.
 
 Start with **Hello** for the smallest plugin. Then use the [example reading routes](plugin-examples.md)
 to explore the **UI Showcase** developer gallery and the shipped Core plugins, including
@@ -168,7 +168,7 @@ or enables a package in a learning-data directory.
 
 ### Choose a plugin icon
 
-LearnHarness 0.9.0 supports an optional manifest `icon` for the installed plugin. Pick
+LearningSaas 0.9.0 supports an optional manifest `icon` for the installed plugin. Pick
 a name from [Lucide](https://lucide.dev/icons/) and add it to `manifest.json`, for example
 `"icon": "book-open"`. Use lowercase kebab-case (ASCII letters and digits, up to 64
 characters), not SVG, an image path or a URL. Test it in the app version you target:
@@ -191,7 +191,7 @@ whole folder, refresh the list and enable it. No Node/npm setup is required for 
 examples. Do not add an extra nested `dist/<plugin-id>/` layer.
 
 When updating an existing plugin manually, replace only its `dist/` and preserve sibling
-`data/`. Restart LearnHarness to load updates to already-loaded code. To distribute a
+`data/`. Restart LearningSaas to load updates to already-loaded code. To distribute a
 release for the community catalog, follow [Get your plugin discovered](#get-your-plugin-discovered).
 
 ### Develop outside the plugins directory
@@ -200,7 +200,7 @@ Keep the same project layout and build locally. Either copy the completed `dist/
 `<plugins-directory>/<plugin-id>/dist/`, or use the portable local installer.
 
 1. Copy `tools/install-plugin-local.mjs` from the extracted authoring skill into your
-   project's `scripts/install-plugin-local.mjs`. In a LearnHarness checkout the same
+   project's `scripts/install-plugin-local.mjs`. In a LearningSaas checkout the same
    helper lives at `scripts/install-plugin-local.mjs`.
 2. Add this script to the plugin's `package.json`, alongside its existing `build` script:
 
@@ -233,12 +233,12 @@ package entries or target paths and misplaced `dist/data/` are refused. Non-dist
 
 If source and installed `dist/` are already the same directory, the helper reports an
 in-place build without copying. For that workflow, prefer plain `npm run build`.
-Refresh/enable a new plugin afterwards; restart LearnHarness for already-loaded code.
+Refresh/enable a new plugin afterwards; restart LearningSaas for already-loaded code.
 The command does not automatically enable plugins or restart the app.
 
 ## Get your plugin discovered
 
-LearnHarness automatically discovers candidates from public GitHub repositories with
+LearningSaas automatically discovers candidates from public GitHub repositories with
 the [`learnharness-plugin`](https://github.com/topics/learnharness-plugin) topic. Discovery
 is not approval or a listing. Prepare a release the catalog can check without installing
 or executing your code:
@@ -290,7 +290,7 @@ at install time.
    the absence of private or stray files. Extract it to a scratch folder and read the
    **archived** `manifest.json`, not just the source manifest. Verify the ID, both
    versions and API number, and check that every declared entry exists and is nonempty.
-2. In a disposable LearnHarness profile, [manually install](#install-a-prebuilt-package)
+2. In a disposable LearningSaas profile, [manually install](#install-a-prebuilt-package)
    the extracted files without rebuilding them. With Community plugins allowed, refresh,
    check that the plugin appears disabled, then enable it and exercise the capabilities
    you ship on the app version you claim to support. Test restart, cleanup, and a
