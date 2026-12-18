@@ -34,9 +34,32 @@ function replaceEscapedDollars(content: string): string {
 	return out;
 }
 
+/** A "$…$" pair that is really two amounts of money ("$20 … $80", "20 $ et
+ * 30 $") rather than inline math. */
+function isMoney(before: string, body: string, after: string): boolean {
+	if (/^\d/.test(body)) return /\s$/.test(body) || /^\d/.test(after);
+	// Amounts written "20 $": the text between starts after one and ends on the next.
+	return /\d\s?$/.test(before) && /\d\s?$/.test(body) && /(^|\s)\p{L}{2,}\s/u.test(body);
+}
+
+/** Escape the opening dollar of each money pair, so it renders literally and
+ * the closing one is free to be read again. */
+function escapeMoney(markdown: string): string {
+	let offset = 0;
+	for (const span of readContentSpans(markdown)) {
+		const end = offset + span.raw.length;
+		if (span.kind === "math" && span.open === "$" && isMoney(markdown.slice(0, offset), span.body, markdown.slice(end))) {
+			return markdown.slice(0, offset) + "\\$" + escapeMoney(markdown.slice(offset + 1));
+		}
+		offset = end;
+	}
+	return markdown;
+}
+
 /** Read old \(...\)/\[...\] syntax without touching literal content or
  * reparsing native math as Markdown. Dollar authoring remains native. */
-export function transformMathDelimiters(markdown: string): string {
+export function transformMathDelimiters(source: string): string {
+	const markdown = escapeMoney(source);
 	let offset = 0;
 	return readContentSpans(markdown).map(span => {
 		const start = offset; offset += span.raw.length;

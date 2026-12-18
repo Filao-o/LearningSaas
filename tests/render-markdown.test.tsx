@@ -54,9 +54,8 @@ describe("math delimiter transform (pure unit)", () => {
 		);
 	});
 
-	it("leaves currency untouched", () => {
-		const md = "It costs $5 and $10 more. $$big$$ sums too.";
-		assert.equal(transformMathDelimiters(md), md);
+	it("keeps two prices from reading as math", () => {
+		assert.equal(transformMathDelimiters("It costs $5 and $10 more. $$big$$ sums too."), "It costs \\$5 and $10 more. $$big$$ sums too.");
 	});
 
 	it("leaves escaped delimiters untouched (\\\\( is a literal backslash)", () => {
@@ -298,9 +297,8 @@ describe("escaped dollars inside math — transform units", () => {
 		assert.equal(transformMathDelimiters(md), md);
 	});
 
-	it("leaves prose escaped dollars and bare currency untouched", () => {
-		const md = "It costs \\$5 flat, then $5 and $10 more.";
-		assert.equal(transformMathDelimiters(md), md);
+	it("keeps prose escaped dollars and escapes a bare price pair", () => {
+		assert.equal(transformMathDelimiters("It costs \\$5 flat, then $5 and $10 more."), "It costs \\$5 flat, then \\$5 and $10 more.");
 	});
 
 	it("leaves display spans untouched — a lone $ can't close $$, \\$ already survives", () => {
