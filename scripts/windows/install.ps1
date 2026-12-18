@@ -168,6 +168,7 @@ if (-not $NoShortcut) {
 		$sc.TargetPath = (Get-Command powershell.exe).Source
 		$sc.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $Dir 'scripts\windows\start.ps1')`" -Open"
 		$sc.WorkingDirectory = $Dir
+		$sc.IconLocation = "$(Join-Path $Dir 'scripts\windows\app.ico'),0"
 		$sc.Save()
 		Say "Raccourci cree : $lnk"
 	}

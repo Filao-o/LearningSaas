@@ -89,6 +89,16 @@ N'utilise jamais `tailscale funnel`, qui la rendrait publique. L'ordinateur doit
 | Mettre à jour | relancer `install.ps1` | relancer `install.sh` |
 | Couper l'accès téléphone | `tailscale serve status`, puis `tailscale serve --https=<port> off` | idem |
 
+## Lancer au démarrage (Windows)
+
+`scripts\windows\shortcuts.ps1 -Startup` crée l'icône du Bureau et lance l'application à l'ouverture de ta session.
+`scripts\windows\shortcuts.ps1 -NoStartup` désactive ce lancement.
+
+## Si l'application affiche « not signed in »
+
+Reconnecte Claude Code (`claude auth login --claudeai`), surtout après l'avoir mis à jour ou réinstallé,
+puis redémarre l'application. Sur Mac, clique sur « Toujours autoriser » si le trousseau le demande.
+
 ## Bon à savoir
 
 - **Ton abonnement** : si la variable `ANTHROPIC_API_KEY` est définie sur ton ordinateur, Claude
